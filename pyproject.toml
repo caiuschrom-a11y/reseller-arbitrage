@@ -1,0 +1,14 @@
+[project]
+name = "reseller-arbitrage"
+version = "0.1.0"
+description = "Cross-platform reseller arbitrage scanner. Compares listings on eBay/Mercari/Poshmark vs comps; alerts on margin opportunities."
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27.0", "selectolax>=0.3.27", "click>=8.1.0", "pydantic>=2.9.0", "tenacity>=9.0.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+arbscan = "src.cli:cli"
